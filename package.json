@@ -1,0 +1,56 @@
+{
+  "name": "ovh.serial30.rv60bible",
+  "displayName": "Biblia RV60",
+  "version": "1.0.0",
+  "description": "Biblia con ediciones LBLA, NVI, PDT, RV20, RV60, RVC, desarrollada como SPA para web, con arquitectura de codificacion para Cordova",
+  "main": "main.js",
+  "scripts": {
+    "update-sources": "rmdir /S /Q .\\www\\ && mkdir .\\www && robocopy ..\\angular-rv60bible\\dist\\angular-rv60bible\\browser .\\www /E",
+    "add-main": "robocopy .\\apache-cdv .\\www main.js",
+    "add-dbs": "robocopy .\\databases .\\www\\assets\\databases /XC /XN /XO",
+    "as-android": "cordova clean android && cordova run android",
+    "release": "cordova build --release --buildConfig=.\\keys\\release.build.json",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "biblia",
+    "lbla",
+    "nvi",
+    "pdt",
+    "rv20",
+    "rv60",
+    "rvc"
+  ],
+  "homepage": "https://github.com/Gama19999/cordova-rv60bible#readme",
+  "bugs": {
+    "url": "https://github.com/Gama19999/cordova-rv60bible/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Gama19999/cordova-rv60bible.git"
+  },
+  "license": "Apache-2.0",
+  "author": {
+    "name": "GAMARS",
+    "email": "gama.rios0110@gmail.com",
+    "url": "https://github.com/Gama19999/cordova-rv60bible.git"
+  },
+  "devDependencies": {
+    "cordova-android": "^14.0.1",
+    "cordova-plugin-dynamic-color": "^0.0.4",
+    "cordova-plugin-file": "^8.1.3",
+    "cordova-sqlite-storage": "^7.0.0"
+  },
+  "cordova": {
+    "plugins": {
+      "cordova-sqlite-storage": {},
+      "cordova-plugin-file": {
+        "ANDROIDX_WEBKIT_VERSION": "1.4.0"
+      },
+      "cordova-plugin-dynamic-color": {}
+    },
+    "platforms": [
+      "android"
+    ]
+  }
+}

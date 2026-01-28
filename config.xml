@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="ovh.serial30.rv60bible" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0" xmlns:android="http://schemas.android.com/apk/res/android">
+    <name>Biblia RV60</name>
+    <description>Biblia con ediciones LBLA, NVI, PDT, RV20, RV60, RVC, desarrollada como SPA para web, con arquitectura de codificacion para Cordova</description>
+    <author email="gama.rios0110@gmail.com" href="https://bit.ly/rv60bible">GAMARS</author>
+    
+    <content src="index.html" />
+    <allow-intent href="http://*/*" />
+    <allow-intent href="https://*/*" />
+
+    <platform name="android">
+        <resource-file src="build-extras.gradle" target="app/build-extras.gradle" />
+        
+        <resource-file src="res/values-night/colors.xml" target="app/src/main/res/values-night/colors.xml" />
+        
+        <resource-file src="res/icon/android/hdpi-foreground.webp" target="app/src/main/res/mipmap-hdpi/ic_launcher_foreground.webp" />
+        <resource-file src="res/icon/android/hdpi-monochrome.webp" target="app/src/main/res/mipmap-hdpi/ic_launcher_monochrome.webp" />
+        <resource-file src="res/icon/android/mdpi-foreground.webp" target="app/src/main/res/mipmap-mdpi/ic_launcher_foreground.webp" />
+        <resource-file src="res/icon/android/mdpi-monochrome.webp" target="app/src/main/res/mipmap-mdpi/ic_launcher_monochrome.webp" />
+        <resource-file src="res/icon/android/xhdpi-foreground.webp" target="app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.webp" />
+        <resource-file src="res/icon/android/xhdpi-monochrome.webp" target="app/src/main/res/mipmap-xhdpi/ic_launcher_monochrome.webp" />
+        <resource-file src="res/icon/android/xxhdpi-foreground.webp" target="app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.webp" />
+        <resource-file src="res/icon/android/xxhdpi-monochrome.webp" target="app/src/main/res/mipmap-xxhdpi/ic_launcher_monochrome.webp" />
+        <resource-file src="res/icon/android/xxxhdpi-foreground.webp" target="app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.webp" />
+        <resource-file src="res/icon/android/xxxhdpi-monochrome.webp" target="app/src/main/res/mipmap-xxxhdpi/ic_launcher_monochrome.webp" />
+
+        <hook type="after_prepare" src="hooks/copy-android-sources.js" />
+
+        <preference name="android-minSdkVersion" value="26" />
+        <preference name="Orientation" value="portrait" />
+        <preference name="EnableViewportScale" value="true" />
+        <preference name="SplashScreenBackgroundColor" value="@color/cdv_splashscreen_background" />
+        <preference name="AndroidWindowSplashScreenAnimatedIcon" value="res/screen/android/splashscreen.xml" />
+        <preference name="AndroidWindowSplashScreenAnimationDuration" value="1000"/>
+        <preference name="SplashScreenDelay" value="1000" />
+
+        <icon monochrome="res/icon/android/hdpi-monochrome.webp" background="@color/ic_background" density="hdpi" foreground="res/icon/android/hdpi-foreground.webp" src="res/icon/android/hdpi-foreground.webp" />
+        <icon monochrome="res/icon/android/mdpi-monochrome.webp" background="@color/ic_background" density="mdpi" foreground="res/icon/android/mdpi-foreground.webp" src="res/icon/android/mdpi-foreground.webp" />
+        <icon monochrome="res/icon/android/xhdpi-monochrome.webp" background="@color/ic_background" density="xhdpi" foreground="res/icon/android/xhdpi-foreground.webp" src="res/icon/android/xhdpi-foreground.webp" />
+        <icon monochrome="res/icon/android/xxhdpi-monochrome.webp" background="@color/ic_background" density="xxhdpi" foreground="res/icon/android/xxhdpi-foreground.webp" src="res/icon/android/xxhdpi-foreground.webp" />
+        <icon monochrome="res/icon/android/xxxhdpi-monochrome.webp" background="@color/ic_background" density="xxxhdpi" foreground="res/icon/android/xxxhdpi-foreground.webp" src="res/icon/android/xxxhdpi-foreground.webp" />
+
+        <edit-config file="AndroidManifest.xml" target="/manifest/application/activity[@android:name='MainActivity']" mode="merge">
+            <activity android:windowSoftInputMode="adjustPan" />
+        </edit-config>
+        <config-file target="app/src/main/res/values/colors.xml" parent="/resources">
+            <color name="ic_background">#FFFFFF</color>
+        </config-file>
+    </platform>
+</widget>
